@@ -1,0 +1,11 @@
+build:
+  version: "2.0"
+
+accounts:
+  message: "Welcome to MoneyManager accounts related local APIs "
+  contactDetails:
+    name: "Virat Kohli - Developer"
+    email: "{cipher}f74a21a11c2a88c03521a3de2b265e01f11bfc9274609f362565589f2a68fe434cdc3e2e5405c1f1690472d3f8d3857e"
+  onCallSupport:
+    - (1818) 555-1234
+    - (1818) 523-1345

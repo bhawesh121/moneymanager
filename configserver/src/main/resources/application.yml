@@ -1,0 +1,56 @@
+#spring:
+#  application:
+#    name: configserver
+#  profiles:
+#    active: native
+#  cloud:
+#    config:
+#      server:
+#        native:
+##          search-locations: file:D:/workspace/config
+#          search-locations: classpath:/config
+#server:
+#  port: 8071
+
+spring:
+  application:
+    name: configserver
+  profiles:
+    active: git
+  cloud:
+    config:
+      server:
+        git:
+          uri: "https://github.com/bhawesh121/microservices-config-main.git"
+          default-label: main
+          timeout: 5
+          clone-on-start: true
+          force-pull: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+encrypt:
+  key: "45DAL39204KDJFO2LFI3PLS3"
+
+server:
+  port: 8071
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
